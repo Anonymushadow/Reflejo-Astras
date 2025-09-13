@@ -1,0 +1,29 @@
+.home__container {
+    display: flex;
+    flex-direction: column;
+    gap: 250px;
+    flex: 1;
+    padding-bottom: 250px;
+    scroll-behavior: smooth;
+}
+
+.background__form {
+    background: var(--color__primario);
+    outline: 2px solid var(--color__cta);
+    z-index: 0 !important;
+}
+
+.button {
+    background: var(--color__primario);
+    border: 2px solid var(--color__cta);
+    border-radius: 20px;
+    padding: var(--spacing__sm) var(--spacing__md);
+    color: var(--color__cta);
+    cursor: pointer;
+    transition: all .5s;
+}
+
+.button:hover {
+    filter: brightness(1.5) contrast(2);
+    box-shadow: 0 0 5px var(--color__cta);
+}

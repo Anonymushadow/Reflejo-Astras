@@ -1,0 +1,92 @@
+:root {
+  --tarot__image__width: clamp(253px, calc(253px + (712 - 253) * ((100vw - 320px) / (1200 - 320))), 712px);
+  --tarot__background__form__size: clamp(33px, calc(33px + (126 - 33) * ((100vw - 320px) / (1200 - 320))), 126px);
+}
+
+.tarot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing__sm);
+  color: var(--color__primario);
+  position: relative;
+  align-items: end;
+}
+
+.tarot__title {
+  text-align: left;
+  width: clamp(150px, 100%, calc(100% - var(--tarot__background__form__size)));
+}
+
+.tarot__container {
+  position: relative;
+  width: clamp(150px, 100%, calc(100% - var(--tarot__background__form__size)));
+  display: flex;
+  gap: var(--spacing__sm);
+  flex-wrap: wrap;
+}
+
+.tarot__image__container {
+  position: relative;
+  width: clamp(335px, calc(335px + (712 - 335) * ((100vw - 320px) / (1200 - 320))), 712px);
+}
+
+.tarot__image__box {
+  width: var(--tarot__image__width);
+  aspect-ratio: 712/399;
+  position: relative;
+}
+
+.tarot__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tarot__background__form {
+  position: absolute;
+  width: var(--tarot__background__form__size);
+  aspect-ratio: 126/162;
+  top: 50%;
+  transform: translateY(-50%);
+  left: calc(0px - var(--tarot__background__form__size));
+}
+
+.tarot__text__container {
+  color: var(--color__blanco);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing__md);
+  flex: 1 1 0%;
+  align-items: center;
+}
+
+.tarot__text__box {
+    max-width: calc(var(--tarot__image__width) - var(--spacing__md));
+}
+
+.tarot__text__content {
+  padding: var(--spacing__md) 0 var(--spacing__md) var(--spacing__sm);
+}
+
+@media screen and (max-width: 1110px) {
+  .tarot__container {
+    gap: var(--spacing__xl);
+  }
+
+  .tarot__text__container {
+    flex: unset;          /* deshacemos el flex:1 para que no intente ocupar todo */
+    width: var(--tarot__image__width);   /* ancho mínimo necesario según su contenido */
+    align-items: center;  /* para que los elementos internos estén centrados */
+  }
+
+  .tarot__text__box {
+    max-width: 100%; /* que no se pase del ancho del container centrado */
+  }
+}
+
+@media screen and (max-width: 350px) {
+  .tarot__text__content {
+    padding-left: 0px;
+  }
+}

@@ -1,0 +1,80 @@
+/*PROBAR USAR CLAMPS CON ASPECT RATIO Y SI NO VA METE DISEÑO ESTATICO Y PONE MEDIAS QUE FUERCEN TODO Y YA*/
+.home {
+  width: 100%;
+  max-width: 1440px; /* para que no se estire más de lo que querés */
+  aspect-ratio: 811/930;
+  min-height: 714px;
+  max-height: 930px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.home div {
+    z-index: 2;
+}
+
+.home__background__form {
+    width: clamp(202px, 40vw, 328px);
+    /*aspect-ratio: 328 / 930;*/
+    height: 100%;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.home__image__container {
+    width: clamp(288px, 70vw, 760px);
+    aspect-ratio: 760/570;
+    max-height: 570px;
+}
+
+.home__image {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+.home__content__container {
+    position: relative;
+    background: var(--color__negro);
+    width: clamp(288px, 40vw, 541px);
+    aspect-ratio: 541/342;
+    border: 1px solid var(--color__blanco);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    gap: var(--spacing__sm);
+    padding: var(--spacing__md);
+    margin-top: calc(20px - (100vw - 320px) * 0.2);
+}
+
+.home__content__title {
+    color: var(--color__primario);
+}
+
+
+.home__content__text {
+    color: var(--color__blanco);
+}
+
+.home__content__button {
+    max-width: 200px;
+}
+
+@media screen and (max-width: 500px) { 
+    .home__background__form {
+        width: 202px;
+    }
+
+    .home__image__container {
+        width: 288px;
+        height: 216px;
+    }
+
+    .home__content__button {
+        max-width: 180px;
+    }
+}

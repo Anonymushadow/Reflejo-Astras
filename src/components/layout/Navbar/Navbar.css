@@ -1,0 +1,137 @@
+.navbar {
+    height: 70px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    background: var(--color__primario);
+    display: flex;
+    padding: 0 var(--spacing__md);
+    box-sizing: border-box;
+    z-index: 100;
+    border: 2px solid var(--color__cta);
+}
+
+
+
+/* Solo para desktop */
+.navbar__logo__container,
+.navbar__links__container {
+    flex: 1 1;
+    height: 100%;
+}
+
+.navbar__links__container {
+    flex: 2 1;
+}
+
+.navbar__logo__container {
+    display: flex;
+    align-items: center;
+}
+
+.navbar__links {
+    display: flex;
+    height: 100%;
+    gap: var(--spacing__md);
+    justify-content: end;
+    align-items: center;
+}
+
+.navbar__menu__button__container {
+    display: none;
+    height: 70px;
+    align-items: center;
+    justify-content: end;
+    padding-right: var(--spacing__md);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.navbar__menu__button {
+    background: none;
+    border: none;
+    font-size: var(--font-size__h3);
+    color: var(--color__blanco);
+    cursor: pointer;
+    z-index: 999;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 10px;
+    margin-right: var(--spacing__sm);
+}
+
+.navbar__link,
+.navbar__logo {
+    color: var(--color__blanco);
+    font-family: var(--font-family__primary);
+}
+
+.navbar__link {
+    background: transparent;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    color: var(--color__negro);
+    transition: color .5s;
+}
+
+.navbar__link:hover {
+    color: var(--color__cta);
+}
+
+@media screen and (max-width: 872px) {
+    .navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 0;
+    }
+
+    .navbar__logo__container,
+    .navbar__links__container {
+        flex: unset;
+        width: 100%;
+    }
+
+    .navbar__menu__button__container {
+        display: flex;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 70px;
+    }
+
+    .navbar__logo__container {
+        height: 70px;
+        display: flex;
+        align-items: center;
+        padding: 0 var(--spacing__md);
+        position: relative;
+    }
+
+    .navbar__links__container {
+        background-color: var(--color__negro-2);
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.3s ease;
+        width: 100%;
+    }
+
+    .navbar__links__container__open {
+        max-height: 500px;
+    }
+
+    .navbar__links {
+        flex-direction: column;
+        padding: var(--spacing__xl);
+        gap: var(--spacing__xl);
+        width: 100%;
+    }
+
+    .navbar__links a {
+        color: var(--color__blanco);
+    } 
+}

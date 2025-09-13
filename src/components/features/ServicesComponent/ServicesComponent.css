@@ -1,0 +1,120 @@
+.services {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing__xl);
+}
+
+.services__title {
+    color: var(--color__primario);
+}
+
+.services__cards__container {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing__xl) 0;
+    position: relative;
+}
+
+.services__card__wrapper {
+    position: relative; /* para que el background se centre respecto a esta card */
+    width: fit-content; /* solo el ancho de la card */
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 0 var(--spacing__sm);
+}
+
+.services__card {
+    border: 1px solid var(--color__blanco);
+    width: clamp(249px, calc(249px + (298 - 249) * ((100vw - 320px) / (1200 - 320))), 298px);
+    aspect-ratio: 298 / 419;
+    position: relative;
+    z-index: 1; /* para que quede encima del background */
+}
+
+.services__background__form {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 196px;
+    z-index: 0;
+    outline: none;
+    border-top: 2px solid var(--color__cta);
+    border-bottom: 2px solid var(--color__cta);
+}
+
+.services__background__form_1 {
+    border-left: 2px solid var(--color__cta);
+} 
+
+.services__background__form_3 {
+    border-right: 2px solid var(--color__cta);
+} 
+
+.services__card__img__container {
+    width: 100%;
+    aspect-ratio: 298 / 272; 
+    min-height: 227px;
+}
+
+.services__card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.services__card__data__container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing__sm);
+    padding: var(--spacing__sm);
+    color: var(--color__blanco);
+    text-align: center;
+    background: var(--color__negro);
+}
+
+.services__button__container {
+    width: 100%;
+    padding: var(--spacing__md) var(--spacing__sm);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.services__button {
+    cursor: pointer;
+    width: 100%;
+    border-radius: 22px;
+    background-color: var(--color__primario); 
+    max-width: 200px;
+}
+
+@media screen and (max-width: 500px) { 
+    .services__button {
+        max-width: 180px;
+    }
+}
+
+@media screen and (max-width: 931px) { 
+    .services__background__form_3 {
+        border-left: 2px solid var(--color__cta);
+    } 
+    
+    .services__background__form_2 {
+        border-right: 2px solid var(--color__cta);
+    } 
+}
+
+@media screen and (max-width: 573px) { 
+    .services__background__form_1 {
+        border-right: 2px solid var(--color__cta);
+    } 
+    
+    .services__background__form_2 {
+        border-left: 2px solid var(--color__cta);
+    } 
+}
